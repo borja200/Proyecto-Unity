@@ -118,3 +118,10 @@ flowchart LR
 `Patrulla` → (oye ruido) → `Investigar` (va al punto del ruido con NavMesh y mira alrededor) → (no encuentra nada) → `Volver a patrulla`.
 Desde cualquier estado → (ve al dron) → `Alerta` (se llena el medidor y el guardia se gira hacia él) → (el medidor se llena) → derrota; (el dron escapa) → `Investigar` en su última posición conocida.
 
+
+## 13. Recursos de terceros
+
+| Recurso | Tipo | Autor | Licencia | Enlace | Dónde se usa |
+|---------|------|-------|----------|--------|--------------|
+| Modular Sci-Fi MegaKit (Standard) | Modelos 3D y texturas | Quaternius | CC0 1.0 | [quaternius.itch.io/modular-sci-fi-megakit](https://quaternius.itch.io/modular-sci-fi-megakit) | Paredes, suelos, puertas, columnas, terminales y props de los niveles |
+| Sci-Fi Essentials Kit (Standard) | Modelos 3D y texturas | Quaternius | CC0 1.0 | [quaternius.itch.io/sci-fi-essentials-kit](https://quaternius.itch.io/sci-fi-essentials-kit) | Robots guardia, tarjeta de acceso y mobiliario |
