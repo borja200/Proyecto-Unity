@@ -282,6 +282,7 @@ flowchart LR
 | 2026-11-29 | Montaje de escenas | Instrucciones paso a paso para el editor de Unity. |
 | 2026-11-29 | Recursos de terceros | Copiar al proyecto una selección de modelos de los packs de Quaternius y redactar su fila en el apartado 13. |
 | 2026-12-04 | GDD | Adaptarlo a la plantilla del curso y redactar un primer borrador de los apartados 6 a 18 a partir del diseño de los apartados 1 a 5. |
+| 2026-12-04 | `CreadorSalaPruebas.cs` | Código generado por la IA. |
 
 ### Cambios y problemas
 
@@ -315,6 +316,7 @@ Assets/
 | Script | Función |
 |--------|---------|
 | `CamaraIsometrica` | Mantiene el ángulo isométrico y sigue al dron con suavizado en `LateUpdate`. |
+| `CreadorSalaPruebas` (Editor) | Añade el menú *Sin Señal > Crear sala de pruebas*, que monta la sala de cubos, el dron provisional y la cámara. No entra en la build. |
 
 *(Previsto: una máquina de estados para los guardias.)*
 
