@@ -283,6 +283,7 @@ flowchart LR
 | 2026-11-29 | Recursos de terceros | Copiar al proyecto una selección de modelos de los packs de Quaternius y redactar su fila en el apartado 13. |
 | 2026-12-04 | GDD | Adaptarlo a la plantilla del curso y redactar un primer borrador de los apartados 6 a 18 a partir del diseño de los apartados 1 a 5. |
 | 2026-12-04 | `CreadorSalaPruebas.cs` | Código generado por la IA. |
+| 2026-12-04 | Controles | Crear el asset `ControlesSinSenal.inputactions` (mapa `Jugador`) y el script `MovimientoDron.cs`, generado por la IA. |
 
 ### Cambios y problemas
 
@@ -316,6 +317,7 @@ Assets/
 | Script | Función |
 |--------|---------|
 | `CamaraIsometrica` | Mantiene el ángulo isométrico y sigue al dron con suavizado en `LateUpdate`. |
+| `MovimientoDron` | Mueve al dron con un `CharacterController` a 4 m/s (2 m/s en sigilo), con direcciones relativas a la cámara y aceleración suave. Lee las acciones `Jugador/Mover` y `Jugador/Sigilo`. |
 | `CreadorSalaPruebas` (Editor) | Añade el menú *Sin Señal > Crear sala de pruebas*, que monta la sala de cubos, el dron provisional y la cámara. No entra en la build. |
 
 *(Previsto: una máquina de estados para los guardias.)*
@@ -323,7 +325,7 @@ Assets/
 ### Paquetes de Unity
 
 - Universal Render Pipeline.
-- Input System, para teclado, ratón y mando.
+- Input System, para teclado, ratón y mando. Los controles están en `Assets/_Project/Input/ControlesSinSenal.inputactions`, configurado como *project-wide actions*.
 - AI Navigation, para el NavMesh de los guardias.
 
 ### Guardado de datos

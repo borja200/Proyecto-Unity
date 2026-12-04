@@ -56,6 +56,16 @@ public static class CreadorSalaPruebas
         dron.transform.position = new Vector3(-7f, 0.5f, -5f);
         dron.transform.localScale = Vector3.one * 0.8f;
         dron.GetComponent<Renderer>().sharedMaterial = dronMat;
+
+        // El CharacterController ya es un collider, así que sobra el de la esfera.
+        Object.DestroyImmediate(dron.GetComponent<SphereCollider>());
+        var controlador = dron.AddComponent<CharacterController>();
+        controlador.height = 1f;   // con la escala 0.8 queda una cápsula de 0.8 m
+        controlador.radius = 0.5f;
+        controlador.center = Vector3.zero;
+        controlador.stepOffset = 0f;
+        dron.AddComponent<MovimientoDron>();
+
         Undo.RegisterCreatedObjectUndo(dron, "Crear sala de pruebas");
 
         ConfigurarCamara(dron.transform);
