@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="Partida.uss" />
+    <ui:VisualElement name="raiz" class="raiz" picking-mode="Ignore">
+        <ui:Label name="objetivo" class="objetivo" picking-mode="Ignore" />
+        <ui:Label name="aviso" class="aviso oculto" picking-mode="Ignore" />
+        <ui:VisualElement name="pantallaFin" class="pantalla-fin oculto">
+            <ui:VisualElement class="panel">
+                <ui:Label name="titulo" class="titulo" />
+                <ui:Label name="mensaje" class="mensaje" />
+                <ui:Button name="botonReintentar" text="Reintentar" class="boton" />
+                <ui:Button name="botonMenu" text="Volver al menú principal" class="boton" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -285,6 +285,7 @@ flowchart LR
 | 2026-12-04 | `CreadorSalaPruebas.cs` | Código generado por la IA. |
 | 2026-12-04 | Controles | Crear el asset `ControlesSinSenal.inputactions` (mapa `Jugador`) y el script `MovimientoDron.cs`, generado por la IA. |
 | 2026-12-23 | Cámara de seguridad | Scripts `ConoVision`, `MedidorDeteccion`, `CamaraSeguridad`, `BarraDeteccion` y `CreadorCamaraSeguridad` (Editor), generados y probados por la IA. |
+| 2026-12-23 | Partida, victoria y derrota | Scripts `GestorPartida`, `TarjetaAcceso`, `Ascensor`, `InterfazPartida` y `CreadorObjetivoNivel` (Editor), y la interfaz `Partida.uxml` y `Partida.uss`, generados y probados por la IA. La interfaz es solo código (texto, colores y cajas), sin imágenes. |
 
 ### Cambios y problemas
 
@@ -302,10 +303,12 @@ No se ha usado IA generativa para ningún recurso gráfico, música, efecto de s
 Assets/
 ├── _Project/
 │   ├── Audio/
+│   ├── Input/
 │   ├── Materials/
 │   ├── Prefabs/
 │   ├── Scenes/
-│   └── Scripts/
+│   ├── Scripts/
+│   └── UI/
 └── ThirdParty/
     ├── Quaternius_SciFiEssentials/
     └── Quaternius_SciFiMegakit/
@@ -324,6 +327,11 @@ Assets/
 | `CamaraSeguridad` | Gira de un lado a otro y se detiene mientras ve al dron. |
 | `BarraDeteccion` | Muestra el medidor en una barra sobre la cámara. |
 | `CreadorCamaraSeguridad` (Editor) | Añade el menú *Sin Señal > Añadir cámara de seguridad*, que crea el prefab y lo coloca en la escena. No entra en la build. |
+| `GestorPartida` | Reglas del nivel: tarjeta, victoria, derrota y reinicio. Es un *singleton* por escena y avisa a los demás con eventos. |
+| `TarjetaAcceso` | Tarjeta que se recoge al pasar por encima. |
+| `Ascensor` | Salida del nivel. Luz roja sin tarjeta y verde con ella. |
+| `InterfazPartida` | Muestra el objetivo, los avisos y la pantalla de victoria o derrota (UI Toolkit). |
+| `CreadorObjetivoNivel` (Editor) | Añade el menú *Sin Señal > Añadir objetivo del nivel*, que coloca la partida, la tarjeta y el ascensor. No entra en la build. |
 | `CreadorSalaPruebas` (Editor) | Añade el menú *Sin Señal > Crear sala de pruebas*, que monta la sala de cubos, el dron provisional y la cámara. No entra en la build. |
 
 *(Previsto: una máquina de estados para los guardias.)*
@@ -333,6 +341,7 @@ Assets/
 - Universal Render Pipeline.
 - Input System, para teclado, ratón y mando. Los controles están en `Assets/_Project/Input/ControlesSinSenal.inputactions`, configurado como *project-wide actions*.
 - AI Navigation, para el NavMesh de los guardias.
+- UI Toolkit, para la interfaz (incluido en Unity).
 
 ### Guardado de datos
 
@@ -379,6 +388,8 @@ Assets/
 ### 2026-12-23
 
 - Cámara de seguridad: cono de visión, medidor de detección y barra.
+- Tarjeta de acceso, ascensor y pantallas de victoria y derrota: primera versión que se puede ganar y perder.
+- **Decisión**: hacer la interfaz con UI Toolkit, que separa la estructura (UXML) del estilo (USS).
 - **Decisión**: separar el cono de visión y el medidor de la cámara, para usarlos también en los guardias.
 
 ## 17. Pruebas con jugadores
