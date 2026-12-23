@@ -256,6 +256,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2aafc4343a8b40d48b2de676265c63b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CamaraSeguridad
+  duracionHackeo: 8
   cabezal: {fileID: 1377363926828103131}
   medidor: {fileID: 6282087456136323838}
   amplitud: 35
