@@ -86,7 +86,7 @@ public static class CreadorSalaPruebas
     }
 
     // Reutiliza el material si ya existe en la carpeta; si no, lo crea con el shader Lit de URP.
-    private static Material ObtenerMaterial(string nombre, Color color)
+    public static Material ObtenerMaterial(string nombre, Color color)
     {
         string ruta = $"{CarpetaMateriales}/{nombre}.mat";
         var material = AssetDatabase.LoadAssetAtPath<Material>(ruta);

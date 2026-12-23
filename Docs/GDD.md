@@ -175,8 +175,8 @@ En todos los niveles se guarda el mejor tiempo y el número de detecciones evita
 
 ### Cámara de seguridad
 
-- **Qué hace**: vigila una zona fija con un cono de visión de 60° y 8 m.
-- **Comportamiento**: si ve al dron, llena su medidor de detección.
+- **Qué hace**: vigila una zona con un cono de visión de 60° y 8 m, girando 35° a cada lado con una pausa en los extremos.
+- **Comportamiento**: si ve al dron, deja de girar y llena su medidor de detección (entre 0,5 s de cerca y 2 s de lejos). Si lo pierde de vista, el medidor se vacía en 3 s.
 - **Cómo se evita**: esquivando su cono, con el camuflaje o hackeando su terminal, que la apaga durante 8 s.
 - **Niveles**: 1, 2 y 3.
 
@@ -284,6 +284,7 @@ flowchart LR
 | 2026-12-04 | GDD | Adaptarlo a la plantilla del curso y redactar un primer borrador de los apartados 6 a 18 a partir del diseño de los apartados 1 a 5. |
 | 2026-12-04 | `CreadorSalaPruebas.cs` | Código generado por la IA. |
 | 2026-12-04 | Controles | Crear el asset `ControlesSinSenal.inputactions` (mapa `Jugador`) y el script `MovimientoDron.cs`, generado por la IA. |
+| 2026-12-23 | Cámara de seguridad | Scripts `ConoVision`, `MedidorDeteccion`, `CamaraSeguridad`, `BarraDeteccion` y `CreadorCamaraSeguridad` (Editor), generados y probados por la IA. |
 
 ### Cambios y problemas
 
@@ -318,6 +319,11 @@ Assets/
 |--------|---------|
 | `CamaraIsometrica` | Mantiene el ángulo isométrico y sigue al dron con suavizado en `LateUpdate`. |
 | `MovimientoDron` | Mueve al dron con un `CharacterController` a 4 m/s (2 m/s en sigilo), con direcciones relativas a la cámara y aceleración suave. Lee las acciones `Jugador/Mover` y `Jugador/Sigilo`. |
+| `ConoVision` | Comprueba si se ve al dron: distancia, ángulo y raycast para las paredes. Ajusta la luz Spot con los mismos valores. Lo reutilizarán los guardias. |
+| `MedidorDeteccion` | Llena o vacía el medidor según lo que ve su `ConoVision`, y lanza el evento `DronDetectado` al llenarse. |
+| `CamaraSeguridad` | Gira de un lado a otro y se detiene mientras ve al dron. |
+| `BarraDeteccion` | Muestra el medidor en una barra sobre la cámara. |
+| `CreadorCamaraSeguridad` (Editor) | Añade el menú *Sin Señal > Añadir cámara de seguridad*, que crea el prefab y lo coloca en la escena. No entra en la build. |
 | `CreadorSalaPruebas` (Editor) | Añade el menú *Sin Señal > Crear sala de pruebas*, que monta la sala de cubos, el dron provisional y la cámara. No entra en la build. |
 
 *(Previsto: una máquina de estados para los guardias.)*
@@ -367,6 +373,13 @@ Assets/
 
 - Revisión del enunciado y de la rúbrica.
 - El GDD pasa a `Docs/GDD.md` con los 18 apartados de la plantilla y la declaración de uso de IA.
+- Botón de editor para crear la sala de pruebas.
+- Movimiento del dron y controles del juego con el Input System.
+
+### 2026-12-23
+
+- Cámara de seguridad: cono de visión, medidor de detección y barra.
+- **Decisión**: separar el cono de visión y el medidor de la cámara, para usarlos también en los guardias.
 
 ## 17. Pruebas con jugadores
 
