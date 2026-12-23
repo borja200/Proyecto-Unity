@@ -65,6 +65,7 @@ public static class CreadorSalaPruebas
         controlador.center = Vector3.zero;
         controlador.stepOffset = 0f;
         dron.AddComponent<MovimientoDron>();
+        dron.AddComponent<InteraccionDron>();
 
         Undo.RegisterCreatedObjectUndo(dron, "Crear sala de pruebas");
 

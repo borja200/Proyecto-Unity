@@ -115,7 +115,7 @@ public static class CreadorObjetivoNivel
         return ascensor;
     }
 
-    private static void CrearPieza(Transform padre, string nombre, Vector3 posicion, Vector3 escala, Material material, bool choca)
+    public static GameObject CrearPieza(Transform padre, string nombre, Vector3 posicion, Vector3 escala, Material material, bool choca)
     {
         GameObject pieza = GameObject.CreatePrimitive(PrimitiveType.Cube);
         pieza.name = nombre;
@@ -124,6 +124,7 @@ public static class CreadorObjetivoNivel
         pieza.transform.localScale = escala;
         pieza.GetComponent<Renderer>().sharedMaterial = material;
         if (!choca) Object.DestroyImmediate(pieza.GetComponent<Collider>());
+        return pieza;
     }
 
     // Para poder recargar una escena al reintentar tiene que estar en la lista de la build.

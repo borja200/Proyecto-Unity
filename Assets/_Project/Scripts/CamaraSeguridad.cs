@@ -2,9 +2,9 @@ using UnityEngine;
 
 /// <summary>
 /// Cámara de seguridad: gira de un lado a otro con una pausa en cada extremo.
-/// Mientras ve al dron se queda quieta mirando. Con amplitud 0 es una cámara fija.
+/// Mientras ve al dron se queda quieta mirando, y al hackearla se apaga. Con amplitud 0 es una cámara fija.
 /// </summary>
-public class CamaraSeguridad : MonoBehaviour
+public class CamaraSeguridad : Hackeable
 {
     [Tooltip("Parte que gira. Lleva el cono de visión.")]
     [SerializeField] private Transform cabezal;
@@ -24,9 +24,12 @@ public class CamaraSeguridad : MonoBehaviour
     private float sentido = 1f;
     private float espera;
 
+    public override string AccionHackeo => "apagar la cámara";
+    public override string EstadoHackeado => "Cámara apagada";
+
     private void Update()
     {
-        if (medidor.VeAlDron) return;
+        if (Hackeado || medidor.VeAlDron) return;
 
         if (espera > 0f)
         {
@@ -43,5 +46,15 @@ public class CamaraSeguridad : MonoBehaviour
             sentido = -sentido;
             espera = pausa;
         }
+    }
+
+    protected override void AlHackear()
+    {
+        medidor.Encender(false);
+    }
+
+    protected override void AlRestaurar()
+    {
+        medidor.Encender(true);
     }
 }

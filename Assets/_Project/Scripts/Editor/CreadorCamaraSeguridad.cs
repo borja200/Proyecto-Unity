@@ -100,7 +100,7 @@ public static class CreadorCamaraSeguridad
     }
 
     // Asigna un campo privado como lo haría el Inspector.
-    private static void Asignar(Object componente, string campo, Object valor)
+    public static void Asignar(Object componente, string campo, Object valor)
     {
         var serializado = new SerializedObject(componente);
         serializado.FindProperty(campo).objectReferenceValue = valor;

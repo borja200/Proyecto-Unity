@@ -3,6 +3,11 @@
     <ui:VisualElement name="raiz" class="raiz" picking-mode="Ignore">
         <ui:Label name="objetivo" class="objetivo" picking-mode="Ignore" />
         <ui:Label name="aviso" class="aviso oculto" picking-mode="Ignore" />
+        <ui:Label name="hackeos" class="hackeos oculto" picking-mode="Ignore" />
+        <ui:VisualElement name="interaccion" class="interaccion oculto" picking-mode="Ignore">
+            <ui:Label name="textoInteraccion" class="texto-interaccion" picking-mode="Ignore" />
+            <ui:ProgressBar name="barraInteraccion" low-value="0" high-value="1" class="barra-interaccion" picking-mode="Ignore" />
+        </ui:VisualElement>
         <ui:VisualElement name="pantallaFin" class="pantalla-fin oculto">
             <ui:VisualElement class="panel">
                 <ui:Label name="titulo" class="titulo" />

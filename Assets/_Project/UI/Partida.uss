@@ -94,3 +94,42 @@
 .boton:disabled {
     opacity: 0.4;
 }
+
+.hackeos {
+    position: absolute;
+    top: 32px;
+    right: 32px;
+    padding: 12px 20px;
+    font-size: 28px;
+    color: rgb(60, 230, 120);
+    background-color: rgba(12, 20, 30, 0.75);
+}
+
+.interaccion {
+    position: absolute;
+    bottom: 90px;
+    align-self: center;
+    padding: 16px 28px;
+    background-color: rgba(12, 20, 30, 0.85);
+    border-radius: 6px;
+}
+
+.texto-interaccion {
+    font-size: 28px;
+    -unity-text-align: middle-center;
+}
+
+.barra-interaccion {
+    margin-top: 10px;
+}
+
+.barra-interaccion .unity-progress-bar__background {
+    height: 12px;
+    background-color: rgb(35, 55, 75);
+    border-width: 0;
+}
+
+.barra-interaccion .unity-progress-bar__progress {
+    background-color: rgb(60, 220, 225);
+    background-image: none;
+}

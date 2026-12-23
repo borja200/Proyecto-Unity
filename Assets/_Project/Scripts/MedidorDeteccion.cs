@@ -37,6 +37,16 @@ public class MedidorDeteccion : MonoBehaviour
         else Debug.LogWarning("No hay ningún dron en la escena: el medidor no detectará nada.", this);
     }
 
+    /// <summary>Apaga o enciende la vigilancia. Al apagarla, el medidor vuelve a cero.</summary>
+    public void Encender(bool encendido)
+    {
+        enabled = encendido;
+        cono.Encender(encendido);
+        VeAlDron = false;
+        Nivel = 0f;
+        avisado = false;
+    }
+
     private void Update()
     {
         VeAlDron = dron != null && cono.Ve(dron);

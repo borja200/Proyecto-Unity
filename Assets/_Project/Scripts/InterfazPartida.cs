@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Text;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -23,6 +24,14 @@ public class InterfazPartida : MonoBehaviour
     private Button botonMenu;
     private Coroutine avisoEnCurso;
 
+    private Label hackeos;
+    private VisualElement interaccion;
+    private Label textoInteraccion;
+    private ProgressBar barraInteraccion;
+    private InteraccionDron dron;
+    private Hackeable[] hackeables;
+    private readonly StringBuilder textoHackeos = new StringBuilder();
+
     private void OnEnable()
     {
         gestor = GetComponent<GestorPartida>();
@@ -36,6 +45,10 @@ public class InterfazPartida : MonoBehaviour
         mensaje = raiz.Q<Label>("mensaje");
         botonReintentar = raiz.Q<Button>("botonReintentar");
         botonMenu = raiz.Q<Button>("botonMenu");
+        hackeos = raiz.Q<Label>("hackeos");
+        interaccion = raiz.Q<VisualElement>("interaccion");
+        textoInteraccion = raiz.Q<Label>("textoInteraccion");
+        barraInteraccion = raiz.Q<ProgressBar>("barraInteraccion");
 
         botonReintentar.clicked += gestor.Reintentar;
         botonMenu.clicked += gestor.VolverAlMenu;
@@ -53,6 +66,44 @@ public class InterfazPartida : MonoBehaviour
         gestor.TarjetaRecogida -= MostrarTarjeta;
         gestor.Aviso -= MostrarAviso;
         gestor.PartidaTerminada -= MostrarFin;
+    }
+
+    private void Start()
+    {
+        dron = FindAnyObjectByType<InteraccionDron>();
+        hackeables = FindObjectsByType<Hackeable>();
+    }
+
+    private void Update()
+    {
+        ActualizarInteraccion();
+        ActualizarHackeos();
+    }
+
+    // Aviso "Mantén E para..." con su barra, solo junto a algo que se pueda usar.
+    private void ActualizarInteraccion()
+    {
+        bool visible = dron != null && dron.Cercano != null && dron.Cercano.Disponible;
+        interaccion.EnableInClassList(ClaseOculto, !visible);
+        if (!visible) return;
+
+        textoInteraccion.text = $"Mantén [{dron.Tecla}] para {dron.Cercano.Descripcion}";
+        barraInteraccion.value = dron.Progreso;
+    }
+
+    // Lista de lo que está hackeado y los segundos que le quedan.
+    private void ActualizarHackeos()
+    {
+        textoHackeos.Clear();
+        foreach (Hackeable hackeable in hackeables)
+        {
+            if (!hackeable.Hackeado) continue;
+            if (textoHackeos.Length > 0) textoHackeos.Append('\n');
+            textoHackeos.Append($"{hackeable.EstadoHackeado}: {Mathf.CeilToInt(hackeable.TiempoRestante)} s");
+        }
+
+        hackeos.EnableInClassList(ClaseOculto, textoHackeos.Length == 0);
+        hackeos.text = textoHackeos.ToString();
     }
 
     private void MostrarTarjeta()

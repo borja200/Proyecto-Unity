@@ -286,6 +286,7 @@ flowchart LR
 | 2026-12-04 | Controles | Crear el asset `ControlesSinSenal.inputactions` (mapa `Jugador`) y el script `MovimientoDron.cs`, generado por la IA. |
 | 2026-12-23 | Cámara de seguridad | Scripts `ConoVision`, `MedidorDeteccion`, `CamaraSeguridad`, `BarraDeteccion` y `CreadorCamaraSeguridad` (Editor), generados y probados por la IA. |
 | 2026-12-23 | Partida, victoria y derrota | Scripts `GestorPartida`, `TarjetaAcceso`, `Ascensor`, `InterfazPartida` y `CreadorObjetivoNivel` (Editor), y la interfaz `Partida.uxml` y `Partida.uss`, generados y probados por la IA. La interfaz es solo código (texto, colores y cajas), sin imágenes. |
+| 2026-12-23 | Hackeo | Scripts `Interactuable`, `InteraccionDron`, `Hackeable`, `Terminal`, `PuertaHackeable` y `CreadorHackeo` (Editor), y cambios en `CamaraSeguridad`, `MedidorDeteccion`, `ConoVision` e `InterfazPartida`, generados y probados por la IA. |
 
 ### Cambios y problemas
 
@@ -332,6 +333,12 @@ Assets/
 | `Ascensor` | Salida del nivel. Luz roja sin tarjeta y verde con ella. |
 | `InterfazPartida` | Muestra el objetivo, los avisos y la pantalla de victoria o derrota (UI Toolkit). |
 | `CreadorObjetivoNivel` (Editor) | Añade el menú *Sin Señal > Añadir objetivo del nivel*, que coloca la partida, la tarjeta y el ascensor. No entra en la build. |
+| `InteraccionDron` | Detecta lo que se puede usar cerca del dron y cuenta el tiempo que se mantiene la tecla. |
+| `Interactuable` | Clase base de lo que se usa con la tecla de interactuar. La hereda `Terminal`. |
+| `Hackeable` | Clase base de lo que se puede hackear. Lleva la cuenta atrás en una corrutina. La heredan `CamaraSeguridad` y `PuertaHackeable`. |
+| `Terminal` | Hackea la cámara o la puerta que tenga asignada. |
+| `PuertaHackeable` | Puerta corredera que se abre 10 s y no se cierra con el dron debajo. |
+| `CreadorHackeo` (Editor) | Añade el menú *Sin Señal > Añadir terminales y puerta* para la sala de pruebas. No entra en la build. |
 | `CreadorSalaPruebas` (Editor) | Añade el menú *Sin Señal > Crear sala de pruebas*, que monta la sala de cubos, el dron provisional y la cámara. No entra en la build. |
 
 *(Previsto: una máquina de estados para los guardias.)*
@@ -389,6 +396,8 @@ Assets/
 
 - Cámara de seguridad: cono de visión, medidor de detección y barra.
 - Tarjeta de acceso, ascensor y pantallas de victoria y derrota: primera versión que se puede ganar y perder.
+- Hackeo de cámaras y puertas desde terminales, con aviso y barra de progreso.
+- **Problema**: al probarlo, el dron podía quedarse encerrado en el ascensor si entraba sin la tarjeta. Se ha puesto un terminal también por dentro.
 - **Decisión**: hacer la interfaz con UI Toolkit, que separa la estructura (UXML) del estilo (USS).
 - **Decisión**: separar el cono de visión y el medidor de la cámara, para usarlos también en los guardias.
 

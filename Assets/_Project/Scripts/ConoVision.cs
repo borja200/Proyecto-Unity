@@ -34,6 +34,11 @@ public class ConoVision : MonoBehaviour
         luz.color = color;
     }
 
+    public void Encender(bool encendido)
+    {
+        luz.enabled = encendido;
+    }
+
     /// <summary>
     /// True si el cono ve al objetivo. Comprueba el centro y la base,
     /// porque la luz del suelo toca la base del dron antes que su centro.
